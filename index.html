@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOUSE WORLD — Hashamatli Uylar va Villalar | Luxury Estates</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Luxury Serif) & Plus Jakarta Sans (Clean Modern UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            luxury: {
+              ivory: '#FAF8F5',
+              obsidian: '#0D0F12',
+              cardDark: '#161920',
+              goldLight: '#C5A059',
+              goldDark: '#D4AF37',
+              charcoal: '#1A1A1A'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar & Refined Luxury Accents */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0D0F12;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a2f3a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+
+    .glass-header {
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .villa-card {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.3s ease;
+    }
+    .villa-card:hover {
+      transform: translateY(-6px);
+    }
+
+    /* Custom Range Slider for Luxury Mortgage / ROI Estimator */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(197, 160, 89, 0.25);
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #D4AF37;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+      border: 2px solid #ffffff;
+    }
+  </style>
+</head>
+<body class="bg-luxury-ivory text-luxury-charcoal dark:bg-luxury-obsidian dark:text-[#F4F4F6] font-sans antialiased transition-colors duration-300 selection:bg-[#C5A059] selection:text-white">
+
+  <!-- Toast Notification Banner (No alert() used) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-md">
+    <div class="bg-[#161920] border border-[#D4AF37]/50 text-[#F4F4F6] px-5 py-4 rounded-2xl shadow-2xl flex items-center gap-3.5">
+      <div class="w-9 h-9 rounded-full bg-[#D4AF37]/20 text-[#D4AF37] flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-crown"></i>
+      </div>
+      <span id="toast-msg" class="text-sm font-medium leading-snug"></span>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 glass-header bg-[#FAF8F5]/90 dark:bg-[#0D0F12]/90 border-b border-stone-200/80 dark:border-white/10 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3.5 group">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#C5A059] to-[#9A7835] dark:from-[#D4AF37] dark:to-[#8E6F1E] flex items-center justify-center text-white shadow-lg shadow-[#C5A059]/25 group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-landmark text-lg"></i>
+          </div>
+          <div>
+            <span class="font-serif font-bold text-xl sm:text-2xl tracking-[0.14em] text-[#1A1A1A] dark:text-white block leading-none">
+              HOUSE WORLD
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.26em] text-[#C5A059] dark:text-[#D4AF37] font-semibold mt-1 block" data-i18n="brand_sub">
+              Exclusive Estates
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium">
+          <a href="#collection" class="text-stone-700 hover:text-[#C5A059] dark:text-stone-300 dark:hover:text-[#D4AF37] transition-colors" data-i18n="nav_collection">Villalar Kolleksiyasi</a>
+          <a href="#architecture" class="text-stone-700 hover:text-[#C5A059] dark:text-stone-300 dark:hover:text-[#D4AF37] transition-colors" data-i18n="nav_arch">Me'moriy Standartlar</a>
+          <a href="#calculator" class="text-stone-700 hover:text-[#C5A059] dark:text-stone-300 dark:hover:text-[#D4AF37] transition-colors" data-i18n="nav_calc">Investitsiya & Ipoteka</a>
+          <a href="#comparison" class="text-stone-700 hover:text-[#C5A059] dark:text-stone-300 dark:hover:text-[#D4AF37] transition-colors" data-i18n="nav_compare">Taqqoslash</a>
+        </nav>
+
+        <!-- Controls: 3-Language Switcher (O'ZB / РУС / ENG) & Day/Night Mode -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          
+          <!-- Language Switcher -->
+          <div class="flex items-center bg-stone-200/80 dark:bg-[#161920] p-1 rounded-xl border border-stone-300/70 dark:border-white/10">
+            <button onclick="setLanguage('uz')" id="lang-uz" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-[#C5A059] dark:bg-[#D4AF37] text-white shadow-sm">
+              O'ZB
+            </button>
+            <button onclick="setLanguage('ru')" id="lang-ru" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-stone-600 dark:text-stone-300 hover:text-[#C5A059]">
+              РУС
+            </button>
+            <button onclick="setLanguage('en')" id="lang-en" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-stone-600 dark:text-stone-300 hover:text-[#C5A059]">
+              ENG
+            </button>
+          </div>
+
+          <!-- Day / Night Toggle Button -->
+          <button onclick="toggleTheme()" aria-label="Toggle Day/Night Mode" class="px-3 py-2 rounded-xl bg-stone-200/80 dark:bg-[#161920] border border-stone-300/70 dark:border-white/10 hover:border-[#C5A059] dark:hover:border-[#D4AF37] transition-all flex items-center gap-2">
+            <i id="theme-icon" class="fa-solid fa-sun text-amber-400 text-sm"></i>
+            <span id="theme-text" class="hidden sm:inline text-xs font-semibold text-stone-800 dark:text-stone-200">Kun</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-stone-200/80 dark:bg-[#161920] border border-stone-300/70 dark:border-white/10">
+            <i class="fa-solid fa-bars text-sm"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#FAF8F5] dark:bg-[#161920] border-t border-stone-200 dark:border-white/10 px-6 py-4 space-y-3">
+      <a href="#collection" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium" data-i18n="nav_collection">Villalar Kolleksiyasi</a>
+      <a href="#architecture" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium" data-i18n="nav_arch">Me'moriy Standartlar</a>
+      <a href="#calculator" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium" data-i18n="nav_calc">Investitsiya & Ipoteka</a>
+      <a href="#comparison" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium" data-i18n="nav_compare">Taqqoslash</a>
+    </div>
+  </header>
+
+  <!-- Hero Showcase Banner -->
+  <section class="relative min-h-[85vh] flex items-center overflow-hidden border-b border-stone-200 dark:border-white/10">
+    <!-- Full-bleed Architectural Background Photo -->
+    <div class="absolute inset-0 z-0">
+      <img 
+        src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1800&q=85" 
+        alt="Modern Luxury Villa with Infinity Pool" 
+        onerror="this.onerror=null;this.src='https://placehold.co/1800x1000/0D0F12/D4AF37?text=HOUSE+WORLD+LUXURY+VILLAS';"
+        class="w-full h-full object-cover object-center scale-105 transition-transform duration-1000"
+      />
+      <!-- Gradient Overlay for Crisp Readability -->
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0D0F12]/95 via-[#0D0F12]/75 to-[#0D0F12]/35"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+      <div class="max-w-3xl space-y-6 text-white">
+        
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-[#D4AF37]/40 text-[#D4AF37] text-xs font-semibold uppercase tracking-[0.2em]">
+          <i class="fa-solid fa-gem"></i>
+          <span data-i18n="hero_badge">2026 GLOBAL LUXURY REAL ESTATE PORTFOLIO</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight">
+          <span class="block" data-i18n="hero_title_1">Orzuingizdagi</span>
+          <span class="italic font-semibold text-[#D4AF37]" data-i18n="hero_title_2">Hashamatli Villa</span>
+          <span class="block" data-i18n="hero_title_3">va Me’moriy San’at</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-stone-200/90 max-w-2xl leading-relaxed font-light" data-i18n="hero_desc">
+          Dubay sohillaridan Shveytsariya Alp tog‘larigacha, Komo ko‘lidan Toshkent tepaliklarigacha bo‘lgan dunyoning eng noyob, aqlli va eksklyuziv qarorgohlari to‘plami.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-3">
+          <a href="#collection" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-[#C5A059] to-[#A8833B] hover:from-[#D4AF37] hover:to-[#B89242] text-white font-semibold text-sm tracking-wide shadow-xl shadow-[#D4AF37]/25 transition-all flex items-center gap-2.5">
+            <span data-i18n="hero_cta_1">Kolleksiyani Ko‘rish</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#calculator" class="px-8 py-4 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-semibold text-sm tracking-wide transition-all flex items-center gap-2.5">
+            <i class="fa-solid fa-calculator text-[#D4AF37]"></i>
+            <span data-i18n="hero_cta_2">Investitsiya Hisobi</span>
+          </a>
+        </div>
+
+        <!-- Luxury Key Portfolio Metrics -->
+        <div class="grid grid-cols-3 gap-6 pt-10 mt-6 border-t border-white/15 max-w-xl">
+          <div>
+            <div class="font-serif text-3xl sm:text-4xl font-bold text-[#D4AF37]">120+</div>
+            <div class="text-xs sm:text-sm text-stone-300 mt-1" data-i18n="stat_estates">Eksklyuziv Villalar</div>
+          </div>
+          <div>
+            <div class="font-serif text-3xl sm:text-4xl font-bold text-white">15</div>
+            <div class="text-xs sm:text-sm text-stone-300 mt-1" data-i18n="stat_countries">Elita Davlatlar</div>
+          </div>
+          <div>
+            <div class="font-serif text-3xl sm:text-4xl font-bold text-[#D4AF37]">$2.5B+</div>
+            <div class="text-xs sm:text-sm text-stone-300 mt-1" data-i18n="stat_portfolio">Umumiy Portfel</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Collection & Advanced Filter Section -->
+  <section id="collection" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Section Heading -->
+    <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+      <span class="text-xs font-bold uppercase tracking-[0.25em] text-[#C5A059] dark:text-[#D4AF37]" data-i18n="col_kicker">
+        CURATED RESIDENCES
+      </span>
+      <h2 class="font-serif text-3xl sm:text-5xl font-bold text-[#1A1A1A] dark:text-white" data-i18n="col_title">
+        Hashamatli Uylar va Villalar Kolleksiyasi
+      </h2>
+      <p class="text-sm sm:text-base text-stone-600 dark:text-stone-400" data-i18n="col_subtitle">
+        Me’moriy uslub, joylashuv yoki narx bo‘yicha saralang va har bir qarorgohning to‘liq texnik pasporti bilan tanishing.
+      </p>
+    </div>
+
+    <!-- Filter, Region, Sort & Search Controls -->
+    <div class="bg-white dark:bg-luxury-cardDark p-5 sm:p-6 rounded-3xl border border-stone-200/90 dark:border-white/10 shadow-xl mb-12 space-y-5">
+      
+      <!-- Category Pills -->
+      <div id="category-pills" class="flex flex-wrap items-center gap-2">
+        <!-- Rendered dynamically via JS -->
+      </div>
+
+      <!-- Bottom Row: Search, Region Select, Sort Select -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pt-4 border-t border-stone-200/70 dark:border-white/10">
+        
+        <!-- Keyword Search -->
+        <div class="md:col-span-5 relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
+          <input 
+            type="text" 
+            id="search-input" 
+            oninput="renderVillas()"
+            placeholder="Villa nomi yoki xususiyatini qidiring..." 
+            class="w-full pl-11 pr-4 py-3 rounded-2xl bg-[#FAF8F5] dark:bg-[#0D0F12] border border-stone-200 dark:border-white/10 text-sm focus:outline-none focus:border-[#C5A059] dark:focus:border-[#D4AF37] transition-colors"
+          />
+        </div>
+
+        <!-- Location / Region Filter -->
+        <div class="md:col-span-4 relative">
+          <i class="fa-solid fa-location-dot absolute left-4 top-1/2 -translate-y-1/2 text-[#C5A059] dark:text-[#D4AF37] text-sm"></i>
+          <select 
+            id="region-select" 
+            onchange="renderVillas()"
+            class="w-full pl-10 pr-4 py-3 rounded-2xl bg-[#FAF8F5] dark:bg-[#0D0F12] border border-stone-200 dark:border-white/10 text-sm focus:outline-none focus:border-[#C5A059] dark:focus:border-[#D4AF37] transition-colors appearance-none cursor-pointer"
+          >
+            <!-- Options rendered via JS -->
+          </select>
+        </div>
+
+        <!-- Sort By Price / Area -->
+        <div class="md:col-span-3 relative">
+          <i class="fa-solid fa-arrow-up-wide-short absolute left-4 top-1/2 -translate-y-1/2 text-[#C5A059] dark:text-[#D4AF37] text-sm"></i>
+          <select 
+            id="sort-select" 
+            onchange="renderVillas()"
+            class="w-full pl-10 pr-4 py-3 rounded-2xl bg-[#FAF8F5] dark:bg-[#0D0F12] border border-stone-200 dark:border-white/10 text-sm focus:outline-none focus:border-[#C5A059] dark:focus:border-[#D4AF37] transition-colors appearance-none cursor-pointer"
+          >
+            <!-- Options rendered via JS -->
+          </select>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Villas Grid -->
+    <div id="villas-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Villa Cards injected via JS -->
+    </div>
+
+    <!-- Empty Filter State -->
+    <div id="empty-state" class="hidden text-center py-16">
+      <i class="fa-solid fa-house-circle-exclamation text-5xl text-[#C5A059] mb-4"></i>
+      <h3 class="font-serif text-2xl font-bold" data-i18n="no_results">Mos keluvchi villa topilmadi</h3>
+      <p class="text-sm text-stone-500 dark:text-stone-400 mt-1" data-i18n="no_results_sub">Boshqa hudud yoki kategoriya filtrini tanlab ko‘ring.</p>
+    </div>
+  </section>
+
+  <!-- Architectural Standards & Smart Luxury Technologies -->
+  <section id="architecture" class="py-16 md:py-24 bg-stone-100/80 dark:bg-[#12151C] border-y border-stone-200 dark:border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-[0.25em] text-[#C5A059] dark:text-[#D4AF37]" data-i18n="arch_kicker">
+          ARCHITECTURAL EXCELLENCE
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-[#1A1A1A] dark:text-white" data-i18n="arch_title">
+          Zamonaviy Me’morchilik va Smart-Villa Standartlari
+        </h2>
+        <p class="text-sm sm:text-base text-stone-600 dark:text-stone-400" data-i18n="arch_subtitle">
+          HOUSE WORLD katalogidagi har bir qarorgoh eng yuqori muhandislik, ekologiya va xavfsizlik mezonlariga javob beradi.
+        </p>
+      </div>
+
+      <div id="arch-standards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Luxury Investment & Mortgage Estimator -->
+  <section id="calculator" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="rounded-3xl bg-white dark:bg-luxury-cardDark border border-stone-200 dark:border-white/10 shadow-2xl overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        
+        <!-- Left Interactive Sliders -->
+        <div class="lg:col-span-7 p-6 sm:p-10 space-y-7">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#C5A059] dark:text-[#D4AF37]" data-i18n="calc_kicker">
+              PRIVATE WEALTH ADVISORY
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1 text-[#1A1A1A] dark:text-white" data-i18n="calc_title">
+              Investitsiya va To‘lov Kalkulyatori
+            </h2>
+            <p class="text-sm text-stone-600 dark:text-stone-400 mt-2" data-i18n="calc_sub">
+              Villa qiymati, boshlang‘ich to‘lov va muddatni tanlab, oylik to‘lov hamda yillik ijara daromadini (ROI) hisoblang.
+            </p>
+          </div>
+
+          <!-- Property Price Slider -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-sm font-semibold">
+              <span data-i18n="calc_price_label">Villa Qiymati (USD)</span>
+              <span id="val-price" class="text-[#C5A059] dark:text-[#D4AF37] font-bold text-base">$18,500,000</span>
+            </div>
+            <input type="range" id="slider-price" min="3000000" max="40000000" step="500000" value="18500000" oninput="updateCalculator()" class="w-full" />
+          </div>
+
+          <!-- Down Payment Slider -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-sm font-semibold">
+              <span data-i18n="calc_down_label">Boshlang‘ich To‘lov (%)</span>
+              <span id="val-down" class="text-[#C5A059] dark:text-[#D4AF37] font-bold">40% ($7,400,000)</span>
+            </div>
+            <input type="range" id="slider-down" min="20" max="80" step="5" value="40" oninput="updateCalculator()" class="w-full" />
+          </div>
+
+          <!-- Term Years Slider -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-sm font-semibold">
+              <span data-i18n="calc_years_label">Moliyalashtirish Muddati (Yil)</span>
+              <span id="val-years" class="text-[#C5A059] dark:text-[#D4AF37] font-bold">15</span>
+            </div>
+            <input type="range" id="slider-years" min="5" max="30" step="1" value="15" oninput="updateCalculator()" class="w-full" />
+          </div>
+        </div>
+
+        <!-- Right Calculated Results Card -->
+        <div class="lg:col-span-5 bg-gradient-to-br from-[#161920] to-[#0D0F12] text-white p-8 sm:p-10 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-white/10">
+          <div class="space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#D4AF37]/15 text-[#D4AF37] text-xs font-semibold">
+              <i class="fa-solid fa-chart-line"></i>
+              <span data-i18n="calc_rate_badge">Yillik Stavka: 4.5% APR</span>
+            </div>
+
+            <div>
+              <div class="text-xs uppercase tracking-widest text-stone-400" data-i18n="calc_monthly_title">Taxminiy Oylik To‘lov</div>
+              <div id="res-monthly" class="font-serif text-4xl sm:text-5xl font-bold text-[#D4AF37] mt-1">$84,914</div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 pt-5 border-t border-white/10">
+              <div>
+                <div class="text-xs text-stone-400" data-i18n="calc_loan_title">Kredit Summasi</div>
+                <div id="res-loan" class="text-lg font-bold text-white mt-0.5">$11,100,000</div>
+              </div>
+              <div>
+                <div class="text-xs text-stone-400" data-i18n="calc_roi_title">Yillik Ijara Daromadi (~6.8%)</div>
+                <div id="res-roi" class="text-lg font-bold text-emerald-400 mt-0.5">$1,258,000 / yr</div>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="openBookingFromCalc()" class="mt-8 w-full py-4 px-6 rounded-2xl bg-[#D4AF37] hover:bg-[#c39f2d] text-[#0D0F12] font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#D4AF37]/20">
+            <i class="fa-solid fa-user-tie"></i>
+            <span data-i18n="calc_cta">Shaxsiy Maslahatchi Bilan Bog‘lanish</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Flagship Villas Side-by-Side Comparison Table -->
+  <section id="comparison" class="py-16 md:py-24 bg-stone-100/80 dark:bg-[#12151C] border-t border-stone-200 dark:border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-[0.25em] text-[#C5A059] dark:text-[#D4AF37]" data-i18n="comp_kicker">
+          PORTFOLIO BENCHMARK
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-[#1A1A1A] dark:text-white" data-i18n="comp_title">
+          Flagman Villalar Taqqoslamasi
+        </h2>
+        <p class="text-sm sm:text-base text-stone-600 dark:text-stone-400" data-i18n="comp_subtitle">
+          Eng nufuzli qarorgohlarning narxi, maydoni, me’moriy uslubi va eksklyuziv qulayliklari tahlili.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-3xl border border-stone-200 dark:border-white/10 bg-white dark:bg-luxury-cardDark shadow-xl">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-stone-100 dark:bg-white/5 border-b border-stone-200 dark:border-white/10 text-xs uppercase tracking-wider text-stone-700 dark:text-[#D4AF37] font-bold">
+              <th class="py-4 px-6" data-i18n="tbl_villa">Villa Nomi</th>
+              <th class="py-4 px-6" data-i18n="tbl_loc">Joylashuv</th>
+              <th class="py-4 px-6" data-i18n="tbl_area">Maydoni / Xonalar</th>
+              <th class="py-4 px-6" data-i18n="tbl_style">Me'moriy Uslub</th>
+              <th class="py-4 px-6" data-i18n="tbl_feature">Eksklyuziv Xususiyat</th>
+              <th class="py-4 px-6" data-i18n="tbl_price">Narxi</th>
+            </tr>
+          </thead>
+          <tbody id="comparison-tbody" class="divide-y divide-stone-200 dark:divide-white/10 text-sm">
+            <!-- Populated via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white dark:bg-[#0D0F12] border-t border-stone-200 dark:border-white/10 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-stone-200 dark:border-white/10">
+        
+        <!-- Brand Column -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#C5A059] to-[#9A7835] flex items-center justify-center text-white">
+              <i class="fa-solid fa-landmark"></i>
+            </div>
+            <span class="font-serif font-bold text-xl tracking-[0.14em] text-[#1A1A1A] dark:text-white">HOUSE WORLD</span>
+          </div>
+          <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed" data-i18n="footer_desc">
+            Dunyoning eng hashamatli uylari, xususiy villalari va me’moriy durdonalarini taqdim etuvchi xalqaro elita ko‘chmas mulk platformasi.
+          </p>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-[#C5A059] dark:text-[#D4AF37]" data-i18n="footer_nav">Bo‘limlar</h4>
+          <ul class="space-y-2.5 text-sm text-stone-600 dark:text-stone-400">
+            <li><a href="#collection" class="hover:text-[#C5A059] dark:hover:text-[#D4AF37] transition-colors" data-i18n="nav_collection">Villalar Kolleksiyasi</a></li>
+            <li><a href="#architecture" class="hover:text-[#C5A059] dark:hover:text-[#D4AF37] transition-colors" data-i18n="nav_arch">Me'moriy Standartlar</a></li>
+            <li><a href="#calculator" class="hover:text-[#C5A059] dark:hover:text-[#D4AF37] transition-colors" data-i18n="nav_calc">Investitsiya & Ipoteka</a></li>
+            <li><a href="#comparison" class="hover:text-[#C5A059] dark:hover:text-[#D4AF37] transition-colors" data-i18n="nav_compare">Taqqoslash</a></li>
+          </ul>
+        </div>
+
+        <!-- VIP Concierge Contact -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-[#C5A059] dark:text-[#D4AF37]" data-i18n="footer_vip_title">VIP Konsyerj Xizmati</h4>
+          <p class="text-xs text-stone-500 dark:text-stone-400 leading-relaxed" data-i18n="footer_vip_desc">
+            Yopiq katalogdagi maxfiy villalar va shaxsiy samolyot orqali ko‘rik tashkil etish uchun so‘rov qoldiring.
+          </p>
+          <form onsubmit="handleVipNewsletter(event)" class="flex gap-2 pt-1">
+            <input 
+              type="email" 
+              required 
+              id="vip-email"
+              placeholder="vip@houseworld.com" 
+              class="w-full px-4 py-2.5 rounded-xl bg-[#FAF8F5] dark:bg-[#161920] border border-stone-200 dark:border-white/10 text-sm focus:outline-none focus:border-[#C5A059]"
+            />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#C5A059] dark:bg-[#D4AF37] text-white dark:text-[#0D0F12] font-bold text-sm hover:opacity-90 transition-opacity shrink-0">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500 dark:text-stone-400">
+        <p>© 2026 HOUSE WORLD. <span data-i18n="footer_rights">Barcha huquqlar himoyalangan.</span></p>
+        <div class="flex items-center gap-3 font-semibold">
+          <span>DUBAI • BEVERLY HILLS • LAKE COMO • TASHKENT</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Detailed Property Modal & Private Viewing Booking -->
+  <div id="villa-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
+    <div class="relative w-full max-w-4xl rounded-3xl bg-white dark:bg-luxury-cardDark border border-stone-200 dark:border-[#D4AF37]/30 shadow-2xl overflow-hidden my-8">
+      
+      <!-- Close Modal Button -->
+      <button onclick="closeVillaModal()" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-[#D4AF37] text-white hover:text-black flex items-center justify-center transition-colors">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <!-- High-Res Modal Hero Image -->
+      <div class="relative h-64 sm:h-96 bg-stone-900">
+        <img id="m-img" src="" alt="Villa Preview" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0D0F12] via-[#0D0F12]/35 to-transparent"></div>
+        <div class="absolute bottom-6 left-6 right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-white">
+          <div>
+            <span id="m-badge" class="px-3 py-1 rounded-lg bg-[#D4AF37] text-[#0D0F12] text-xs font-bold uppercase tracking-wider"></span>
+            <h3 id="m-title" class="font-serif text-3xl sm:text-4xl font-bold mt-2"></h3>
+            <p id="m-location" class="text-sm text-stone-300 flex items-center gap-1.5 mt-1">
+              <i class="fa-solid fa-location-dot text-[#D4AF37]"></i>
+              <span id="m-loc-text"></span>
+            </p>
+          </div>
+          <div class="text-left sm:text-right">
+            <span class="text-xs uppercase tracking-widest text-stone-400 block" data-i18n="modal_price_label">So‘ralayotgan Narx</span>
+            <span id="m-price" class="font-serif text-3xl sm:text-4xl font-bold text-[#D4AF37]"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Scrollable Details -->
+      <div class="p-6 sm:p-8 space-y-8 max-h-[65vh] overflow-y-auto">
+        
+        <!-- Architectural Story -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-[#C5A059] dark:text-[#D4AF37] mb-2" data-i18n="modal_story_title">
+            Me’moriy Tavsif va Konsepsiya
+          </h4>
+          <p id="m-desc" class="text-sm sm:text-base text-stone-700 dark:text-stone-300 leading-relaxed"></p>
+        </div>
+
+        <!-- Complete Technical Specs Grid -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-[#C5A059] dark:text-[#D4AF37] mb-3" data-i18n="modal_specs_title">
+            Texnik Ko‘rsatkichlar
+          </h4>
+          <div id="m-specs" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+
+        <!-- Amenities Tags -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-[#C5A059] dark:text-[#D4AF37] mb-3" data-i18n="modal_amenities_title">
+            Eksklyuziv Qulayliklar va Infratuzilma
+          </h4>
+          <div id="m-amenities" class="flex flex-wrap gap-2">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+
+        <!-- Schedule Private Viewing / VIP Consultation Form -->
+        <div class="p-6 rounded-2xl bg-[#FAF8F5] dark:bg-[#0D0F12] border border-stone-200 dark:border-white/10">
+          <h4 class="font-serif text-2xl font-bold text-[#1A1A1A] dark:text-white mb-1" data-i18n="book_title">
+            Shaxsiy Ko‘rikka Yozilish (VIP Viewing)
+          </h4>
+          <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mb-4" data-i18n="book_sub">
+            Ma’lumotlaringizni qoldiring — shaxsiy brokerimiz 15 daqiqa ichida siz bilan bog‘lanadi.
+          </p>
+
+          <form onsubmit="handleBookingSubmit(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input 
+              type="text" 
+              id="book-name" 
+              required 
+              placeholder="Ismingiz" 
+              class="px-4 py-3 rounded-xl bg-white dark:bg-[#161920] border border-stone-200 dark:border-white/10 text-sm focus:outline-none focus:border-[#C5A059]"
+            />
+            <input 
+              type="tel" 
+              id="book-phone" 
+              required 
+              placeholder="+998 90 123 45 67" 
+              class="px-4 py-3 rounded-xl bg-white dark:bg-[#161920] border border-stone-200 dark:border-white/10 text-sm focus:outline-none focus:border-[#C5A059]"
+            />
+            <button type="submit" class="px-5 py-3 rounded-xl bg-gradient-to-r from-[#C5A059] to-[#A8833B] dark:from-[#D4AF37] dark:to-[#B89242] text-white dark:text-[#0D0F12] font-bold text-sm hover:opacity-95 transition-opacity">
+              <span data-i18n="book_btn">So‘rov Yuborish</span>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Multilingual Data & Application Logic -->
+  <script>
+    // Current App State
+    let currentLang = 'uz';
+    let currentCategory = 'all';
+    let isDark = true;
+    let activeVillaTitle = '';
+
+    // 1. UI Translation Dictionary (O'ZB / РУС / ENG)
+    const i18n = {
+      uz: {
+        brand_sub: "Eksklyuziv Qarorgohlar",
+        nav_collection: "Villalar Kolleksiyasi",
+        nav_arch: "Me'moriy Standartlar",
+        nav_calc: "Investitsiya & Ipoteka",
+        nav_compare: "Taqqoslash",
+        theme_day: "Kun",
+        theme_night: "Tun",
+        hero_badge: "2026 GLOBAL LUXURY REAL ESTATE PORTFOLIO",
+        hero_title_1: "Orzuingizdagi",
+        hero_title_2: "Hashamatli Villa",
+        hero_title_3: "va Me’moriy San’at",
+        hero_desc: "Dubay sohillaridan Shveytsariya Alp tog‘larigacha, Komo ko‘lidan Toshkent tepaliklarigacha bo‘lgan dunyoning eng noyob, aqlli va eksklyuziv qarorgohlari to‘plami.",
+        hero_cta_1: "Kolleksiyani Ko‘rish",
+        hero_cta_2: "Investitsiya Hisobi",
+        stat_estates: "Eksklyuziv Villalar",
+        stat_countries: "Elita Davlatlar",
+        stat_portfolio: "Umumiy Portfel",
+        col_kicker: "TANLANGAN QARORGOHLAR",
+        col_title: "Hashamatli Uylar va Villalar Kolleksiyasi",
+        col_subtitle: "Me’moriy uslub, joylashuv yoki narx bo‘yicha saralang va har bir qarorgohning to‘liq texnik pasporti bilan tanishing.",
+        search_placeholder: "Villa nomi yoki xususiyatini qidiring...",
+        all_regions: "Barcha Hududlar (Dunyo bo‘ylab)",
+        sort_featured: "Saralash: Tavsiya etilgan",
+        sort_price_desc: "Narx: Qimmatidan arzoniga",
+        sort_price_asc: "Narx: Arzonidan qimmatiga",
+        sort_area_desc: "Maydon: Kattasidan kichigiga",
+        btn_view_villa: "Batafsil Ko‘rish",
+        unit_beds: "yotoqxona",
+        unit_area: "m²",
+        no_results: "Mos keluvchi villa topilmadi",
+        no_results_sub: "Boshqa hudud yoki kategoriya filtrini tanlab ko‘ring.",
+        arch_kicker: "ME'MORIY MUKAMMALLIK",
+        arch_title: "Zamonaviy Me’morchilik va Smart-Villa Standartlari",
+        arch_subtitle: "HOUSE WORLD katalogidagi har bir qarorgoh eng yuqori muhandislik, ekologiya va xavfsizlik mezonlariga javob beradi.",
+        calc_kicker: "SHAXSIY KAPITAL MASLAHATI",
+        calc_title: "Investitsiya va To‘lov Kalkulyatori",
+        calc_sub: "Villa qiymati, boshlang‘ich to‘lov va muddatni tanlab, oylik to‘lov hamda yillik ijara daromadini (ROI) hisoblang.",
+        calc_price_label: "Villa Qiymati (USD)",
+        calc_down_label: "Boshlang‘ich To‘lov (%)",
+        calc_years_label: "Moliyalashtirish Muddati (Yil)",
+        calc_rate_badge: "Yillik Stavka: 4.5% APR",
+        calc_monthly_title: "Taxminiy Oylik To‘lov",
+        calc_loan_title: "Kredit Summasi",
+        calc_roi_title: "Yillik Ijara Daromadi (~6.8%)",
+        calc_cta: "Shaxsiy Maslahatchi Bilan Bog‘lanish",
+        comp_kicker: "PORTFEL TAHLILI",
+        comp_title: "Flagman Villalar Taqqoslamasi",
+        comp_subtitle: "Eng nufuzli qarorgohlarning narxi, maydoni, me’moriy uslubi va eksklyuziv qulayliklari tahlili.",
+        tbl_villa: "Villa Nomi",
+        tbl_loc: "Joylashuv",
+        tbl_area: "Maydoni / Xonalar",
+        tbl_style: "Me'moriy Uslub",
+        tbl_feature: "Eksklyuziv Xususiyat",
+        tbl_price: "Narxi",
+        footer_desc: "Dunyoning eng hashamatli uylari, xususiy villalari va me’moriy durdonalarini taqdim etuvchi xalqaro elita ko‘chmas mulk platformasi.",
+        footer_nav: "Bo‘limlar",
+        footer_vip_title: "VIP Konsyerj Xizmati",
+        footer_vip_desc: "Yopiq katalogdagi maxfiy villalar va shaxsiy samolyot orqali ko‘rik tashkil etish uchun so‘rov qoldiring.",
+        footer_rights: "Barcha huquqlar himoyalangan.",
+        modal_price_label: "So‘ralayotgan Narx",
+        modal_story_title: "Me’moriy Tavsif va Konsepsiya",
+        modal_specs_title: "Texnik Ko‘rsatkichlar",
+        modal_amenities_title: "Eksklyuziv Qulayliklar va Infratuzilma",
+        book_title: "Shaxsiy Ko‘rikka Yozilish (VIP Viewing)",
+        book_sub: "Ma’lumotlaringizni qoldiring — shaxsiy brokerimiz 15 daqiqa ichida siz bilan bog‘lanadi.",
+        book_name_ph: "To‘liq ismingiz",
+        book_btn: "So‘rov Yuborish",
+        toast_booking: "Rahmat! Shaxsiy ko‘rik bo‘yicha VIP so‘rovingiz qabul qilindi. Brokerimiz tez orada bog‘lanadi.",
+        toast_vip: "Siz yopiq VIP katalog a’zoligiga muvaffaqiyatli ro‘yxatdan o‘tdingiz!",
+        toast_calc: "Moliyaviy hisob-kitobingiz VIP maslahatchiga yo‘naltirildi."
+      },
+      ru: {
+        brand_sub: "Эксклюзивные Резиденции",
+        nav_collection: "Коллекция Вилл",
+        nav_arch: "Архитектурные Стандарты",
+        nav_calc: "Инвестиции и Ипотека",
+        nav_compare: "Сравнение",
+        theme_day: "День",
+        theme_night: "Ночь",
+        hero_badge: "ГЛОБАЛЬНОЕ ПОРТФОЛИО ЭЛИТНОЙ НЕДВИЖИМОСТИ 2026",
+        hero_title_1: "Роскошная Вилла",
+        hero_title_2: "Вашей Мечты",
+        hero_title_3: "и Шедевры Архитектуры",
+        hero_desc: "Коллекция самых редких, высокотехнологичных и эксклюзивных резиденций мира — от побережья Дубая и Швейцарских Альп до озера Комо и Ташкентских холмов.",
+        hero_cta_1: "Смотреть Коллекцию",
+        hero_cta_2: "Расчёт Инвестиций",
+        stat_estates: "Эксклюзивных Вилл",
+        stat_countries: "Элитных Стран",
+        stat_portfolio: "Общий Портфель",
+        col_kicker: "ИЗБРАННЫЕ РЕЗИДЕНЦИИ",
+        col_title: "Коллекция Элитных Домов и Вилл",
+        col_subtitle: "Фильтруйте по архитектурному стилю, локации или цене и изучите полный технический паспорт каждой резиденции.",
+        search_placeholder: "Поиск по названию виллы или особенностям...",
+        all_regions: "Все Регионы (По всему миру)",
+        sort_featured: "Сортировка: Рекомендуемые",
+        sort_price_desc: "Цена: По убыванию",
+        sort_price_asc: "Цена: По возрастанию",
+        sort_area_desc: "Площадь: От большей к меньшей",
+        btn_view_villa: "Подробнее о Вилле",
+        unit_beds: "спален",
+        unit_area: "м²",
+        no_results: "Подходящих вилл не найдено",
+        no_results_sub: "Попробуйте выбрать другой регион или категорию.",
+        arch_kicker: "АРХИТЕКТУРНОЕ СОВЕРШЕНСТВО",
+        arch_title: "Стандарты Современной Архитектуры и Smart-Вилл",
+        arch_subtitle: "Каждая резиденция в каталоге HOUSE WORLD соответствует высочайшим стандартам инженерии, экологии и приватности.",
+        calc_kicker: "ЧАСТНЫЙ ИНВЕСТИЦИОННЫЙ КОНСАЛТИНГ",
+        calc_title: "Калькулятор Инвестиций и Ипотеки",
+        calc_sub: "Выберите стоимость виллы, первоначальный взнос и срок, чтобы рассчитать ежемесячный платёж и годовую доходность (ROI).",
+        calc_price_label: "Стоимость Виллы (USD)",
+        calc_down_label: "Первоначальный Взнос (%)",
+        calc_years_label: "Срок Финансирования (Лет)",
+        calc_rate_badge: "Годовая Ставка: 4.5% APR",
+        calc_monthly_title: "Ориентировочный Ежемесячный Платёж",
+        calc_loan_title: "Сумма Кредита",
+        calc_roi_title: "Годовой Доход от Аренды (~6.8%)",
+        calc_cta: "Связаться с Персональным Брокером",
+        comp_kicker: "АНАЛИЗ ПОРТФОЛИО",
+        comp_title: "Сравнение Флагманских Вилл",
+        comp_subtitle: "Сравнительный обзор стоимости, площади, архитектурного стиля и эксклюзивных привилегий ведущих резиденций.",
+        tbl_villa: "Название Виллы",
+        tbl_loc: "Локация",
+        tbl_area: "Площадь / Спальни",
+        tbl_style: "Архитектурный Стиль",
+        tbl_feature: "Эксклюзивная Особенность",
+        tbl_price: "Стоимость",
+        footer_desc: "Международная платформа элитной недвижимости, представляющая самые роскошные дома, частные виллы и архитектурные шедевры мира.",
+        footer_nav: "Разделы",
+        footer_vip_title: "VIP Консьерж-Сервис",
+        footer_vip_desc: "Оставьте заявку для доступа к закрытому каталогу и организации приватного просмотра с перелётом.",
+        footer_rights: "Все права защищены.",
+        modal_price_label: "Запрашиваемая Цена",
+        modal_story_title: "Архитектурная Концепция и Описание",
+        modal_specs_title: "Технические Характеристики",
+        modal_amenities_title: "Эксклюзивные Удобства и Инфраструктура",
+        book_title: "Запись на Приватный Просмотр (VIP Viewing)",
+        book_sub: "Оставьте ваши контакты — персональный брокер свяжется с вами в течение 15 минут.",
+        book_name_ph: "Ваше имя",
+        book_btn: "Отправить Заявку",
+        toast_booking: "Спасибо! Ваша VIP-заявка на просмотр принята. Персональный брокер скоро свяжется с вами.",
+        toast_vip: "Вы успешно подписались на закрытый VIP-каталог HOUSE WORLD!",
+        toast_calc: "Ваш финансовый расчёт передан персональному советнику."
+      },
+      en: {
+        brand_sub: "Exclusive Estates",
+        nav_collection: "Villa Collection",
+        nav_arch: "Architectural Standards",
+        nav_calc: "Investment & Mortgage",
+        nav_compare: "Comparison",
+        theme_day: "Day",
+        theme_night: "Night",
+        hero_badge: "2026 GLOBAL LUXURY REAL ESTATE PORTFOLIO",
+        hero_title_1: "Architectural",
+        hero_title_2: "Luxury Villas",
+        hero_title_3: "& Private Sanctuaries",
+        hero_desc: "An ultra-curated portfolio of the world's rarest smart mansions and waterfront estates — from Palm Jumeirah and Beverly Hills to Lake Como and Tashkent Hills.",
+        hero_cta_1: "Explore Collection",
+        hero_cta_2: "Investment Estimator",
+        stat_estates: "Exclusive Estates",
+        stat_countries: "Prime Countries",
+        stat_portfolio: "Portfolio Value",
+        col_kicker: "CURATED RESIDENCES",
+        col_title: "Luxury Houses & Villas Collection",
+        col_subtitle: "Filter by architectural style, global destination, or price to inspect full technical dossiers of every estate.",
+        search_placeholder: "Search by villa name or signature feature...",
+        all_regions: "All Regions (Worldwide)",
+        sort_featured: "Sort by: Featured",
+        sort_price_desc: "Price: High to Low",
+        sort_price_asc: "Price: Low to High",
+        sort_area_desc: "Area: Largest First",
+        btn_view_villa: "Explore Residence",
+        unit_beds: "beds",
+        unit_area: "m²",
+        no_results: "No matching residences found",
+        no_results_sub: "Try selecting a different region or architectural category.",
+        arch_kicker: "ARCHITECTURAL EXCELLENCE",
+        arch_title: "Modern Architecture & Smart-Villa Standards",
+        arch_subtitle: "Every estate in the HOUSE WORLD portfolio meets uncompromising standards of engineering, sustainability, and privacy.",
+        calc_kicker: "PRIVATE WEALTH ADVISORY",
+        calc_title: "Luxury Investment & Mortgage Estimator",
+        calc_sub: "Adjust property valuation, down payment, and financing term to calculate estimated monthly payments and annual rental yield.",
+        calc_price_label: "Property Valuation (USD)",
+        calc_down_label: "Down Payment (%)",
+        calc_years_label: "Financing Term (Years)",
+        calc_rate_badge: "Private Banking Rate: 4.5% APR",
+        calc_monthly_title: "Estimated Monthly Payment",
+        calc_loan_title: "Financing Principal",
+        calc_roi_title: "Est. Annual Rental Yield (~6.8%)",
+        calc_cta: "Connect with Private Advisor",
+        comp_kicker: "PORTFOLIO BENCHMARK",
+        comp_title: "Flagship Villas Comparison",
+        comp_subtitle: "Side-by-side architectural and financial comparison of our premier international estates.",
+        tbl_villa: "Residence Name",
+        tbl_loc: "Location",
+        tbl_area: "Area / Bedrooms",
+        tbl_style: "Architectural Style",
+        tbl_feature: "Signature Feature",
+        tbl_price: "Valuation",
+        footer_desc: "International ultra-prime real estate showcase dedicated to architectural masterpieces, coastal villas, and private sanctuaries.",
+        footer_nav: "Navigation",
+        footer_vip_title: "VIP Concierge Desk",
+        footer_vip_desc: "Request access to off-market pocket listings and private aviation viewing tours worldwide.",
+        footer_rights: "All rights reserved.",
+        modal_price_label: "Asking Valuation",
+        modal_story_title: "Architectural Narrative & Vision",
+        modal_specs_title: "Technical Specifications",
+        modal_amenities_title: "Signature Amenities & Infrastructure",
+        book_title: "Schedule Private Viewing (VIP)",
+        book_sub: "Leave your details below — a senior private client advisor will contact you within 15 minutes.",
+        book_name_ph: "Full Name",
+        book_btn: "Request Viewing",
+        toast_booking: "Thank you! Your private VIP viewing request is confirmed. An advisor will contact you shortly.",
+        toast_vip: "Welcome! You now have priority access to the HOUSE WORLD off-market portfolio.",
+        toast_calc: "Your custom financing estimate has been shared with our private wealth desk."
+      }
+    };
+
+    // 2. Categories & Regions Data
+    const categories = [
+      { id: 'all', icon: 'fa-border-all', label: { uz: 'Barchasi', ru: 'Все Виллы', en: 'All Estates' } },
+      { id: 'modern', icon: 'fa-building-columns', label: { uz: 'Zamonaviy Villalar', ru: 'Модерн Виллы', en: 'Modern Villas' } },
+      { id: 'coastal', icon: 'fa-water', label: { uz: 'Sohilbo‘yi Qasrlar', ru: 'Прибрежные Виллы', en: 'Coastal Mansions' } },
+      { id: 'alpine', icon: 'fa-mountain', label: { uz: 'Alp Shalelari', ru: 'Альпийские Шале', en: 'Alpine Chalets' } },
+      { id: 'smart', icon: 'fa-microchip', label: { uz: 'Smart Qarorgohlar', ru: 'Умные Резиденции', en: 'Smart Estates' } }
+    ];
+
+    const regions = [
+      { id: 'all', label: { uz: 'Barcha Hududlar', ru: 'Все Регионы', en: 'All Regions' } },
+      { id: 'Dubai', label: { uz: 'Dubay, BAA', ru: 'Дубай, ОАЭ', en: 'Dubai, UAE' } },
+      { id: 'Beverly Hills', label: { uz: 'Beverli-Xillz, AQSH', ru: 'Беверли-Хиллз, США', en: 'Beverly Hills, USA' } },
+      { id: 'Lake Como', label: { uz: 'Komo Ko‘li, Italiya', ru: 'Озеро Комо, Италия', en: 'Lake Como, Italy' } },
+      { id: 'Swiss Alps', label: { uz: 'Shveytsariya Alplari', ru: 'Швейцарские Альпы', en: 'Swiss Alps' } },
+      { id: 'Maldives', label: { uz: 'Maldiv Orollari', ru: 'Мальдивы', en: 'Maldives' } },
+      { id: 'Tashkent Hills', label: { uz: 'Toshkent Tepaliklari, O‘zbekiston', ru: 'Ташкентские Холмы, Узбекистан', en: 'Tashkent Hills, Uzbekistan' } },
+      { id: 'Marbella', label: { uz: 'Marbelya, Ispaniya', ru: 'Марбелья, Испания', en: 'Marbella, Spain' } },
+      { id: 'Monaco', label: { uz: 'Monako', ru: 'Монако', en: 'Monaco' } }
+    ];
+
+    // 3. 8 Comprehensive Luxury Villas Dataset with Verified Unsplash Photography
+    const villasData = [
+      {
+        id: 'villa-aurelia',
+        category: 'coastal',
+        region: 'Dubai',
+        price: 18500000,
+        priceFormatted: '$18,500,000',
+        area: 1450,
+        landArea: '2,200 m²',
+        beds: 7,
+        baths: 9,
+        garage: '6 Cars',
+        yearBuilt: '2025',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5oeFHMQw45wLq0VfDOkJmNWWFEIBMKRRGiGVWaYVByQ&s=10',
+        fallbackText: 'VILLA+AURELIA+DUBAI',
+        name: {
+          uz: 'Villa Aurelia — Palm Jumeirah',
+          ru: 'Villa Aurelia — Пальма Джумейра',
+          en: 'Villa Aurelia — Palm Jumeirah'
+        },
+        location: {
+          uz: 'Palm Jumeirah, Dubay, BAA',
+          ru: 'Пальма Джумейра, Дубай, ОАЭ',
+          en: 'Palm Jumeirah, Dubai, UAE'
+        },
+        style: {
+          uz: 'Tropik Minimalizm',
+          ru: 'Тропический Минимализм',
+          en: 'Tropical Minimalism'
+        },
+        signature: {
+          uz: 'Shaxsiy yaxta prichali & 40m infinity basseyn',
+          ru: 'Частный причал для яхты и 40м инфинити-бассейн',
+          en: 'Private yacht dock & 40m infinity pool'
+        },
+        shortDesc: {
+          uz: "Fors ko‘rfaziga panoramali manzara, shaxsiy qumli plyaj va 35 metrlik yaxta to‘xtash joyiga ega me’moriy durdona.",
+          ru: "Архитектурный шедевр с панорамным видом на Персидский залив, собственным песчаным пляжем и причалом для 35-метровой яхты.",
+          en: "Architectural masterpiece boasting panoramic Arabian Gulf views, private white-sand beach, and a 35m private yacht berth."
+        },
+        fullDesc: {
+          uz: "Villa Aurelia Dubayning eng nufuzli Palm Jumeirah orolida joylashgan bo‘lib, Italiya travertin marmari, 8 metrli panoramali shisha fasadlar va to‘liq KNX AI Smart-Home tizimi bilan jihozlangan. Qarorgohda shaxsiy SPA majmuasi, hammom, 12 o‘rinli IMAX uy kinoteatri va yer osti kolleksion avtogalereyasi mavjud.",
+          ru: "Villa Aurelia расположена на легендарном острове Пальма Джумейра. Отделка из итальянского травертина, панорамное остекление высотой 8 метров и система KNX AI Smart-Home создают атмосферу абсолютного совершенства. Включает частный СПА-комплекс, кинотеатр IMAX и подземную автогалерею.",
+          en: "Situated on Dubai's iconic Palm Jumeirah, Villa Aurelia blends Italian travertine stone, 8-meter floor-to-ceiling glass walls, and full KNX AI Smart-Home automation. Features include a private wellness spa, 12-seat IMAX cinema, and climate-controlled underground collector garage."
+        },
+        amenities: {
+          uz: ["Shaxsiy Yaxta Prichali", "40m Infinity Basseyn", "IMAX Kinoteatr", "KNX Smart Home AI", "Shaxsiy Plyaj", "Lift va SPA"],
+          ru: ["Частный Причал для Яхт", "40м Инфинити-Бассейн", "Кинотеатр IMAX", "Умный Дом KNX AI", "Собственный Пляж", "Лифт и СПА"],
+          en: ["Private Yacht Berth", "40m Infinity Pool", "Private IMAX Cinema", "KNX AI Smart Home", "Private Beachfront", "Elevator & Wellness Spa"]
+        }
+      },
+      {
+        id: 'glass-pavilion',
+        category: 'modern',
+        region: 'Beverly Hills',
+        price: 24000000,
+        priceFormatted: '$24,000,000',
+        area: 1120,
+        landArea: '1,950 m²',
+        beds: 6,
+        baths: 8,
+        garage: '5 Cars',
+        yearBuilt: '2025',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSElFnIhIvSRktEiq7cpXcdbK8l0oJGbwjsh7-A1EdoxQ&s=10',
+        fallbackText: 'THE+GLASS+PAVILION',
+        name: {
+          uz: 'The Glass Pavilion — Beverly Hills',
+          ru: 'The Glass Pavilion — Беверли-Хиллз',
+          en: 'The Glass Pavilion — Beverly Hills'
+        },
+        location: {
+          uz: 'Trousdale Estates, Beverli-Xillz, AQSH',
+          ru: 'Трусдейл Эстейтс, Беверли-Хиллз, США',
+          en: 'Trousdale Estates, Beverly Hills, USA'
+        },
+        style: {
+          uz: 'Ultra-Modern Shisha & Po‘lat',
+          ru: 'Ультра-Модерн Стекло и Сталь',
+          en: 'Ultra-Modern Glass & Steel'
+        },
+        signature: {
+          uz: 'Los-Anjelesdan Tinch okeanigacha 270° manzara',
+          ru: 'Панорама 270° от Лос-Анджелеса до океана',
+          en: '270° jetliner views from Downtown LA to the Pacific'
+        },
+        shortDesc: {
+          uz: "Tinch okeanigacha cho‘zilgan 270 darajali manzara, suzuvchi shisha devorlar va Kaliforniya quyoshi ostidagi infinity basseyn.",
+          ru: "Панорамный вид на 270 градусов до Тихого океана, раздвижные стеклянные стены и парящий инфинити-бассейн.",
+          en: "Commanding 270-degree jetliner views to the Pacific Ocean, motorized disappearing glass walls, and cantilevered infinity pool."
+        },
+        fullDesc: {
+          uz: "Beverli-Xillzning afsonaviy Trousdale Estates hududida qad rostlagan The Glass Pavilion ichki va tashqi makon o‘rtasidagi chegarani butunlay yo‘qotadi. Shveytsariyada ishlab chiqarilgan motorli shisha panellar bir tugma bilan ochilib, uyning mehmonxonasini ochiq osmon ostidagi terrasa bilan birlashtiradi.",
+          ru: "Расположенный в легендарном районе Трусдейл Эстейтс, The Glass Pavilion стирает границы между интерьером и природой. Моторизованные швейцарские стеклянные панели бесшумно раздвигаются, объединяя гостиную с панорамной террасой.",
+          en: "Perched in Beverly Hills' famed Trousdale Estates, The Glass Pavilion dissolves boundaries between indoor and outdoor living. Swiss-engineered motorized glass walls glide open at the touch of a button, uniting the grand salon with cantilevered terraces."
+        },
+        amenities: {
+          uz: ["270° Okean Manzarasi", "Shveytsariya Shisha Devorlari", "Vino Yerto‘lasi (1,200 shisha)", "Quyosh Energiyasi Tizimi", "Ochiq Olovli Lounge", "Biometrik Xavfsizlik"],
+          ru: ["Панорама Океана 270°", "Швейцарское Остекление", "Винный Погреб (1,200 бут.)", "Солнечные Панели Tesla", "Лаунж с Костровой Чашей", "Биометрическая Охрана"],
+          en: ["270° Ocean & City Views", "Swiss Disappearing Glass", "1,200-Bottle Wine Vault", "Tesla Solar Roof", "Sunken Firepit Lounge", "Biometric Security"]
+        }
+      },
+      {
+        id: 'palazzo-bellagio',
+        category: 'coastal',
+        region: 'Lake Como',
+        price: 32000000,
+        priceFormatted: '$32,000,000',
+        area: 1800,
+        landArea: '6,500 m²',
+        beds: 9,
+        baths: 11,
+        garage: '8 Cars',
+        yearBuilt: '2024 (Restored)',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkDYKS9vRRi6nFptAH6ed3lj9wEB5SHed-Wh9BC6SyAQ&s=10',
+        fallbackText: 'PALAZZO+BELLAGIO+COMO',
+        name: {
+          uz: 'Palazzo Bellagio — Lake Como',
+          ru: 'Palazzo Bellagio — Озеро Комо',
+          en: 'Palazzo Bellagio — Lake Como'
+        },
+        location: {
+          uz: 'Bellagio, Komo Ko‘li, Italiya',
+          ru: 'Белладжо, Озеро Комо, Италия',
+          en: 'Bellagio, Lake Como, Italy'
+        },
+        style: {
+          uz: 'Italiya Neo-Klassik & Modern',
+          ru: 'Итальянская Неоклассика',
+          en: 'Italian Neo-Classical & Modern'
+        },
+        signature: {
+          uz: 'Shaxsiy uzumzor, vertolyot maydonchasi & qayiq angari',
+          ru: 'Частный виноградник, вертолётная площадка и эллинг',
+          en: 'Private vineyard, helipad & historic boathouse'
+        },
+        shortDesc: {
+          uz: "Komo ko‘li qirg‘og‘idagi 6,500 m² botanika bog‘i, shaxsiy uzumzor va vertolyot qo‘nish maydonchasiga ega aristokratik qasr.",
+          ru: "Аристократическая вилла на берегу озера Комо с ботаническим садом 6,500 м², собственным виноградником и вертолётной площадкой.",
+          en: "Aristocratic lakefront estate featuring 6,500 m² botanical gardens, private boutique vineyard, and certified helipad."
+        },
+        fullDesc: {
+          uz: "XIX asr Italiya me’moriy merosi va XXI asrning eng ilg‘or muhandislik texnologiyalari uyg‘unlashgan Palazzo Bellagio ko‘l bo‘yidagi eng noyob mulklardan biridir. Qarorgoh tarkibida asosiy villa, mehmonlar uyi, yopiq marmar basseyn, Riva kateri uchun suv osti angari va xususiy vertolyot maydonchasi mavjud.",
+          ru: "Palazzo Bellagio сочетает итальянское архитектурное наследие XIX века и передовые технологии XXI века. Включает главную виллу, гостевой дом, крытый мраморный бассейн, эллинг для катера Riva и вертолётную площадку.",
+          en: "Harmonizing 19th-century Italian architectural heritage with 21st-century engineering, Palazzo Bellagio stands among Lake Como's rarest estates. Includes main residence, guest villa, indoor marble pool, Riva boat house, and private helipad."
+        },
+        amenities: {
+          uz: ["Vertolyot Maydonchasi", "Shaxsiy Uzumzor", "Riva Qayiq Angari", "Botanika Bog‘i (6,500 m²)", "Yopiq Marmar Basseyn", "Tarixiy Freskalar"],
+          ru: ["Вертолётная Площадка", "Собственный Виноградник", "Эллинг для Катера Riva", "Ботанический Сад", "Крытый Мраморный Бассейн", "Исторические Фрески"],
+          en: ["Private Helipad", "Boutique Vineyard", "Riva Boathouse & Dock", "6,500 m² Botanical Park", "Indoor Marble Pool", "Restored Frescoes"]
+        }
+      },
+      {
+        id: 'chalet-lumiere',
+        category: 'alpine',
+        region: 'Swiss Alps',
+        price: 15200000,
+        priceFormatted: '$15,200,000',
+        area: 890,
+        landArea: '1,400 m²',
+        beds: 5,
+        baths: 7,
+        garage: '4 Cars',
+        yearBuilt: '2025',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSti-WTk2USKpGPFUuzL5G1-sh3KUO5jW3B2_HRJoeJxQ&s=10',
+        fallbackText: 'CHALET+LUMIERE+ZERMATT',
+        name: {
+          uz: 'Chalet Lumière — Zermatt Alps',
+          ru: 'Chalet Lumière — Церматт, Альпы',
+          en: 'Chalet Lumière — Zermatt Alps'
+        },
+        location: {
+          uz: 'Zermatt, Shveytsariya Alplari',
+          ru: 'Церматт, Швейцарские Альпы',
+          en: 'Zermatt, Swiss Alps'
+        },
+        style: {
+          uz: 'Zamonaviy Alp Shalesi',
+          ru: 'Современное Альпийское Шале',
+          en: 'Contemporary Alpine Chalet'
+        },
+        signature: {
+          uz: 'Matterhorn cho‘qqisiga manzara & Ski-in/Ski-out kirish',
+          ru: 'Вид на вершину Маттерхорн и прямой выезд Ski-in/Ski-out',
+          en: 'Direct Matterhorn views & private Ski-in/Ski-out access'
+        },
+        shortDesc: {
+          uz: "Afsonaviy Matterhorn cho‘qqisiga to‘g‘ridan-to‘g‘ri qaragan, isitiladigan ochiq-yopiq basseyn va xususiy chang‘i yo‘lagiga ega shveytsarcha shale.",
+          ru: "Швейцарское шале с прямым видом на Маттерхорн, подогреваемым бассейном индор-аутдор и собственным выходом на горнолыжный склон.",
+          en: "Swiss alpine sanctuary facing the iconic Matterhorn peak with heated indoor-outdoor pool and private ski-in/ski-out tunnel."
+        },
+        fullDesc: {
+          uz: "Asrlik Alp qarag‘ay yog‘ochi va mahalliy Vals kvartsit toshidan bunyod etilgan Chalet Lumière qishki sport va mutlaq osoyishtalik ixlosmandlari uchun yaratilgan. Tog‘ ichiga o‘yilgan xususiy lift orqali to‘g‘ridan-to‘g‘ri chang‘i trassasiga chiqish, fin saunasi va qorli tog‘lar bag‘ridagi issiq basseyndan bahramand bo‘lish mumkin.",
+          ru: "Построенное из вековой альпийской лиственницы и кварцита Вальс, Chalet Lumière создано для ценителей горных лыж и уединения. Частный лифт в скале ведёт прямо к трассам, а панорамный спа-комплекс дарит незабываемый отдых.",
+          en: "Crafted from reclaimed century-old alpine larch and Vals quartzite stone, Chalet Lumière offers unmatched mountain serenity. Features a private rock-carved elevator to the slopes, Finnish sauna, and steaming outdoor hydro-pool."
+        },
+        amenities: {
+          uz: ["Matterhorn Panoramasi", "Ski-in / Ski-out Kirish", "Isitiladigan Tashqi Basseyn", "Fin Saunasi & Hammom", "Qor Erituvchi Yo‘laklar", "Kaminli Kutubxona"],
+          ru: ["Панорама Маттерхорна", "Прямой Выход Ski-in/Ski-out", "Тёплый Открытый Бассейн", "Финская Сауна и Хаммам", "Подогрев Террас", "Библиотека с Камином"],
+          en: ["Matterhorn Peak Views", "Ski-in / Ski-out Access", "Heated Outdoor Hydro-Pool", "Finnish Sauna & Hammam", "Heated Stone Terraces", "Fireside Library"]
+        }
+      },
+      {
+        id: 'mirage-maldives',
+        category: 'coastal',
+        region: 'Maldives',
+        price: 19800000,
+        priceFormatted: '$19,800,000',
+        area: 960,
+        landArea: '3,100 m²',
+        beds: 5,
+        baths: 6,
+        garage: 'Seaplane Dock',
+        yearBuilt: '2026',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT62KgT5_IdEhgI_bu2qjGH38pgfoV5p-AUk3CI7tEhdg&s=10',
+        fallbackText: 'MIRAGE+HORIZON+MALDIVES',
+        name: {
+          uz: 'Mirage Horizon — Baa Atoll',
+          ru: 'Mirage Horizon — Баа Атолл',
+          en: 'Mirage Horizon — Baa Atoll'
+        },
+        location: {
+          uz: 'Baa Atoll, YUNESKO Qo‘riqxonasi, Maldiv',
+          ru: 'Баа Атолл, Заповедник ЮНЕСКО, Мальдивы',
+          en: 'Baa Atoll, UNESCO Biosphere, Maldives'
+        },
+        style: {
+          uz: 'Ekologik Suv Usti Villasi',
+          ru: 'Эко-Вилла на Воде',
+          en: 'Eco-Luxury Overwater Sanctuary'
+        },
+        signature: {
+          uz: 'Suv osti shisha yotoqxonasi & shaxsiy gidrosamolyot prichali',
+          ru: 'Подводная стеклянная спальня и причал для гидросамолёта',
+          en: 'Submerged glass master suite & private seaplane jetty'
+        },
+        shortDesc: {
+          uz: "Hind okeanining billur lagunasi ustida qurilgan, suv osti kuzatuv xonasi va shaxsiy gidrosamolyot prichaliga ega orol qarorgohi.",
+          ru: "Резиденция над кристальной лагуной Индийского океана с подводной спальней и собственным причалом для гидросамолёта.",
+          en: "Suspended over a turquoise Indian Ocean lagoon, featuring an underwater coral observatory suite and private seaplane dock."
+        },
+        fullDesc: {
+          uz: "YUNESKOning Baa Atoll biosfera qo‘riqxonasida joylashgan Mirage Horizon 100% quyosh energiyasi va dengiz suvini chuchuklashtirish tizimida avtonom ishlaydi. Villaning pastki qavati 4 metr chuqurlikdagi marjon riflari orasida joylashgan shisha devorli dam olish va vino degustatsiyasi zalidan iborat.",
+          ru: "Расположенная в биосферном заповеднике ЮНЕСКО Баа Атолл, вилла Mirage Horizon полностью автономна за счёт солнечной энергии. Нижний уровень находится на глубине 4 метров среди коралловых рифов со стеклянным залом для дегустации вин.",
+          en: "Located inside the UNESCO Baa Atoll Biosphere Reserve, Mirage Horizon operates off-grid via integrated solar arrays. Its lower level sits 4 meters beneath the ocean surface, offering a glass-walled coral lounge and underwater wine cellar."
+        },
+        amenities: {
+          uz: ["Suv Osti Shisha Zali", "Gidrosamolyot Prichali", "100% Quyosh Avtonomiyasi", "Okean Ustidagi Infinity Basseyn", "Shaxsiy Rif Bog‘i", "24/7 Butler Xizmati"],
+          ru: ["Подводный Стеклянный Зал", "Причал для Гидросамолёта", "100% Солнечная Автономия", "Бассейн над Океаном", "Частный Коралловый Риф", "Персональный Батлер 24/7"],
+          en: ["Underwater Glass Lounge", "Private Seaplane Jetty", "100% Off-Grid Solar Power", "Overwater Infinity Pool", "Private Coral Lagoon", "24/7 Dedicated Butler"]
+        }
+      },
+      {
+        id: 'saroy-residence',
+        category: 'smart',
+        region: 'Tashkent Hills',
+        price: 4800000,
+        priceFormatted: '$4,800,000',
+        area: 1250,
+        landArea: '2,400 m²',
+        beds: 6,
+        baths: 8,
+        garage: '6 Cars',
+        yearBuilt: '2026',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5vBN5ZMLcz5arp609lgcVgl7EvvKaW4hACkqGb_hzEQ&s=10',
+        fallbackText: 'SAROY+RESIDENCE+TASHKENT',
+        name: {
+          uz: 'Saroy Residence — Toshkent Tepaliklari',
+          ru: 'Saroy Residence — Ташкентские Холмы',
+          en: 'Saroy Residence — Tashkent Hills'
+        },
+        location: {
+          uz: 'Qibray / Toshkent Tepaliklari, O‘zbekiston',
+          ru: 'Ташкентские Холмы, Узбекистан',
+          en: 'Tashkent Hills, Uzbekistan'
+        },
+        style: {
+          uz: 'Sharqona Modern & Smart Luxury',
+          ru: 'Восточный Модерн и Smart Luxury',
+          en: 'Neo-Oriental Modern & Smart Luxury'
+        },
+        signature: {
+          uz: 'Chimyon tog‘lariga manzara, botanika bog‘i & AI Smart-Home',
+          ru: 'Вид на горы Чимган, ботанический сад и AI Smart-Home',
+          en: 'Chimgan mountain views, botanical garden & AI Smart-Home'
+        },
+        shortDesc: {
+          uz: "Chimyon tog‘lari manzarasi, sun’iy intellektli iqlim nazorati, yopiq va ochiq basseynlarga ega O‘zbekistondagi eng hashamatli smart-villa.",
+          ru: "Самая роскошная смарт-вилла Узбекистана с панорамой на горы Чимган, ИИ-климат-контролем, крытым и открытым бассейнами.",
+          en: "Uzbekistan's premier smart luxury estate featuring Chimgan mountain vistas, AI climate control, and dual indoor-outdoor pools."
+        },
+        fullDesc: {
+          uz: "Saroy Residence milliy me’moriy an’analar va Yevropa minimalizmining betakror sintezidir. Qarorgoh tabiiy oq marmar, yong‘oq yog‘ochi va energiya tejamkor panoramali oynalar bilan bezatilgan. Hovlida noyob daraxtlar ekilgan botanika bog‘i, yozgi ayvon, sharqona hammom va 6 ta avtomobil uchun yer osti garaji mavjud.",
+          ru: "Saroy Residence — уникальный синтез восточных архитектурных традиций и европейского минимализма. Отделка из натурального белого мрамора, массива ореха и энергосберегающих панорамных окон. Включает ботанический сад, восточный хаммам и подземный гараж на 6 авто.",
+          en: "Saroy Residence is an exquisite synthesis of timeless oriental elegance and European minimalism. Crafted with natural white marble, walnut millwork, and triple-glazed solar glass, it features a landscaped botanical garden, hammam spa, and 6-car subterranean gallery."
+        },
+        amenities: {
+          uz: ["Chimyon Tog‘lari Manzarasi", "AI Smart-Home Tizimi", "Yopiq va Ochiq Basseyn", "Sharqona Hammom & SPA", "Botanika Bog‘i (2,400 m²)", "6 O‘rinli Yer Osti Garaji"],
+          ru: ["Панорама Гор Чимган", "Система AI Smart-Home", "Крытый и Открытый Бассейн", "Восточный Хаммам и СПА", "Ботанический Сад (2,400 м²)", "Подземный Гараж на 6 Авто"],
+          en: ["Chimgan Mountain Views", "AI Smart-Home Ecosystem", "Indoor & Outdoor Pools", "Oriental Hammam & Spa", "2,400 m² Botanical Garden", "6-Car Subterranean Garage"]
+        }
+      },
+      {
+        id: 'villa-solis',
+        category: 'modern',
+        region: 'Marbella',
+        price: 12900000,
+        priceFormatted: '$12,900,000',
+        area: 1340,
+        landArea: '3,000 m²',
+        beds: 7,
+        baths: 8,
+        garage: '5 Cars',
+        yearBuilt: '2025',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIaEBa8Ar0j7Kf7eQZxQV5sjXy__voK6lLbAiGcZyg7g&s=10',
+        fallbackText: 'VILLA+SOLIS+MARBELLA',
+        name: {
+          uz: 'Villa Solis — La Zagaleta, Marbella',
+          ru: 'Villa Solis — Ла Загалета, Марбелья',
+          en: 'Villa Solis — La Zagaleta, Marbella'
+        },
+        location: {
+          uz: 'La Zagaleta, Marbelya, Ispaniya',
+          ru: 'Ла Загалета, Марбелья, Испания',
+          en: 'La Zagaleta, Marbella, Spain'
+        },
+        style: {
+          uz: 'O‘rta Yer Dengizi Moderni',
+          ru: 'Средиземноморский Модерн',
+          en: 'Mediterranean Contemporary'
+        },
+        signature: {
+          uz: 'Gibraltar va Afrika sohillari manzarasi & Rooftop Lounge',
+          ru: 'Вид на Гибралтар и побережье Африки, лаунж на крыше',
+          en: 'Views to Gibraltar & Africa coast + Rooftop Sky Lounge'
+        },
+        shortDesc: {
+          uz: "Yevropaning eng yopiq va qo‘riqlanadigan La Zagaleta klubida joylashgan, O‘rta Yer dengizi va Gibraltar bo‘g‘oziga qaragan muhtasham villa.",
+          ru: "Величественная вилла в самом закрытом и престижном клубе Европы Ла Загалета с видом на Средиземное море и Гибралтар.",
+          en: "Commanding villa inside Europe's most exclusive gated country club, gazing across the Mediterranean Sea toward Gibraltar."
+        },
+        fullDesc: {
+          uz: "La Zagaleta qo‘riqxonasi bag‘rida joylashgan Villa Solis 300 dan ortiq quyoshli kunlardan zavqlanish uchun loyihalashtirilgan. Uning tom qismida (Rooftop Lounge) jakuzi, ochiq kinoteatr va bar joylashgan bo‘lib, qo‘shni golf maydonlari hamda vertolyot maydonchasiga tezkor kirish imkonini beradi.",
+          ru: "Расположенная в заповедном клубе Ла Загалета, Villa Solis создана для наслаждения 300 солнечными днями в году. На крыше расположен панорамный лаунж с джакузи и кинотеатром под открытым небом.",
+          en: "Nestled within the private La Zagaleta estate, Villa Solis is designed around 300+ days of Andalusian sunshine. Boasts a rooftop sky lounge with jacuzzi and open-air cinema, plus direct buggy access to championship golf courses."
+        },
+        amenities: {
+          uz: ["Gibraltar & Dengiz Manzarasi", "Rooftop Sky Lounge", "Xususiy Golf Maydoniga Kirish", "24/7 Qo‘riqlanadigan Klub", "Zaytun Bog‘i", "Fitnes va Pilates Zali"],
+          ru: ["Вид на Гибралтар и Море", "Лаунж на Крыше Sky Lounge", "Доступ к Гольф-Полям", "Закрытый Клуб 24/7", "Оливковая Роща", "Фитнес и Пилатес Зал"],
+          en: ["Gibraltar & Sea Views", "Rooftop Sky Lounge", "Championship Golf Access", "24/7 Gated Country Club", "Century Olive Grove", "Private Fitness & Pilates Studio"]
+        }
+      },
+      {
+        id: 'skyline-monaco',
+        category: 'smart',
+        region: 'Monaco',
+        price: 29500000,
+        priceFormatted: '$29,500,000',
+        area: 780,
+        landArea: 'Sky Villa',
+        beds: 4,
+        baths: 5,
+        garage: '4 Cars',
+        yearBuilt: '2026',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtoaQhQYNKvsjfhi-kAyszqZSTNwVq4QnM04ajEZpF8Q&s=10',
+        fallbackText: 'SKYLINE+SANCTUARY+MONACO',
+        name: {
+          uz: 'Skyline Sanctuary — Monte-Carlo',
+          ru: 'Skyline Sanctuary — Монте-Карло',
+          en: 'Skyline Sanctuary — Monte-Carlo'
+        },
+        location: {
+          uz: 'Monte-Karlo, Monako Knyazligi',
+          ru: 'Монте-Карло, Княжество Монако',
+          en: 'Monte-Carlo, Principality of Monaco'
+        },
+        style: {
+          uz: 'Sky-Villa Pentxaus',
+          ru: 'Скай-Вилла Пентхаус',
+          en: 'Architectural Sky-Villa Penthouse'
+        },
+        signature: {
+          uz: 'Port Hercules & Formula-1 trassasi ustidagi shaxsiy osmon basseyni',
+          ru: 'Частный парящий бассейн над Порт-Эркюль и трассой Формулы-1',
+          en: 'Cantilevered sky pool overlooking Port Hercules & F1 circuit'
+        },
+        shortDesc: {
+          uz: "Monte-Karlo osmonida joylashgan 3 qavatli Sky-Villa: shaxsiy tezyurar lift, osmon basseyni va Port Hercules yaxtalariga 360° manzara.",
+          ru: "Трёхуровневая скай-вилла в небе над Монте-Карло: личный скоростной лифт, парящий бассейн и вид 360° на яхты Порт-Эркюль.",
+          en: "Three-level architectural sky villa soaring above Monte-Carlo with private high-speed elevator, cantilevered sky pool, and 360° harbor views."
+        },
+        fullDesc: {
+          uz: "Dunyoning eng qimmat va xavfsiz nuqtasi — Monte-Karloda joylashgan Skyline Sanctuary osmono‘par binoning eng yuqori uch qavatini egallaydi. Shaxsiy shisha lift to‘g‘ridan-to‘g‘ri mehmonxonaga olib chiqadi, ochiq terrasadan esa Monako Gran-Prisi poygalari va O‘rta Yer dengizi kaftdek ko‘rinadi.",
+          ru: "Расположенная в самой престижной точке мира — Монте-Карло, Skyline Sanctuary занимает три верхних этажа башни. Частный стеклянный лифт ведёт прямо в гостиную, а с террас открывается вид на трассу Гран-при Монако.",
+          en: "Occupying the crowning three floors of an ultra-prime Monte-Carlo tower, Skyline Sanctuary features a private glass elevator, soundproof acoustic glazing, and panoramic terraces overlooking Port Hercules and the Monaco Grand Prix."
+        },
+        amenities: {
+          uz: ["Port Hercules 360° Manzara", "Osmon Infinity Basseyni", "Shaxsiy Tezyurar Lift", "Formula-1 Trassasi Ko‘rinishi", "24/7 Konsyerj va Qo‘riqlash", "Akustik Shovqin Himoyasi"],
+          ru: ["Панорама Порт-Эркюль 360°", "Парящий Скай-Бассейн", "Частный Скоростной Лифт", "Вид на Трассу Формулы-1", "Консьерж и Охрана 24/7", "Акустическая Звукоизоляция"],
+          en: ["360° Port Hercules Views", "Cantilevered Sky Pool", "Private High-Speed Lift", "Monaco F1 Circuit Vantage", "24/7 Concierge & Security", "Acoustic Triple Glazing"]
+        }
+      }
+    ];
+
+    // 4. Architectural Standards & Technologies Data
+    const archStandards = [
+      {
+        icon: 'fa-microchip',
+        title: {
+          uz: "AI Smart-Home & KNX Avtomatika",
+          ru: "AI Smart-Home и Автоматика KNX",
+          en: "AI Smart-Home & KNX Ecosystem"
+        },
+        desc: {
+          uz: "Yoritish, iqlim nazorati, pardalar, basseyn harorati va xavfsizlik kameralari yagona neyrotarmoq orqali egasining odatlariga moslashadi.",
+          ru: "Освещение, климат-контроль, шторы, температура бассейна и камеры безопасности адаптируются под привычки владельца через единый ИИ.",
+          en: "Lighting, multi-zone climate, motorized shading, pool heating, and perimeter security adapt intuitively to resident routines via unified AI."
+        }
+      },
+      {
+        icon: 'fa-leaf',
+        title: {
+          uz: "Biofilik Dizayn va Tabiiy Materiallar",
+          ru: "Биофильный Дизайн и Натуральные Материалы",
+          en: "Biophilic Design & Noble Materials"
+        },
+        desc: {
+          uz: "Italiya travertini, Shveytsariya eman yog‘ochi va quyosh nurini filtrlaydigan panoramali oynalar uy ichida tabiiy mikroiqlim yaratadi.",
+          ru: "Итальянский травертин, швейцарский дуб и панорамное стекло с УФ-фильтрацией формируют здоровый природный микроклимат внутри дома.",
+          en: "Italian travertine, Swiss oak millwork, and solar-filtering architectural glass foster a serene, health-enhancing indoor-outdoor microclimate."
+        }
+      },
+      {
+        icon: 'fa-shield-halved',
+        title: {
+          uz: "Biometrik Xavfsizlik va Maxfiylik",
+          ru: "Биометрическая Безопасность и Приватность",
+          en: "Biometric Security & Total Privacy"
+        },
+        desc: {
+          uz: "Yuzni tanish tizimi, perimetr lazer datchiklari, zirhli xavfsiz xona (Panic Room) va avtonom elektr ta’minoti to‘liq xotirjamlikni kafolatlaydi.",
+          ru: "Распознавание лиц, лазерные датчики периметра, бронированная комната безопасности и автономное энергоснабжение гарантируют полный покой.",
+          en: "Facial recognition entry, perimeter LiDAR sensors, reinforced safe rooms, and backup micro-grid power guarantee uncompromising peace of mind."
+        }
+      },
+      {
+        icon: 'fa-solar-panel',
+        title: {
+          uz: "Eco-Luxury va Nol Energiya Sarfi",
+          ru: "Eco-Luxury и Энергоэффективность",
+          en: "Net-Zero Eco-Luxury Engineering"
+        },
+        desc: {
+          uz: "Ko‘rinmas quyosh tom panellari, geotermal isitish va yomg‘ir suvini qayta ishlash tizimlari ekologik toza va tejamkor boshqaruvni ta’minlaydi.",
+          ru: "Интегрированные солнечные панели, геотермальное отопление и рециркуляция воды обеспечивают экологичность и автономность резиденции.",
+          en: "Architectural solar roof tiles, geothermal heat pumps, and greywater purification deliver sustainable, self-sufficient estate operation."
+        }
+      }
+    ];
+
+    // Render Category Pills
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills');
+      container.innerHTML = categories.map(cat => {
+        const active = currentCategory === cat.id;
+        return `
+          <button 
+            onclick="selectCategory('${cat.id}')" 
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 ${
+              active 
+                ? 'bg-[#C5A059] dark:bg-[#D4AF37] text-white dark:text-[#0D0F12] shadow-md shadow-[#C5A059]/25' 
+                : 'bg-[#FAF8F5] dark:bg-[#0D0F12] text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-white/10 hover:border-[#C5A059]'
+            }">
+            <i class="fa-solid ${cat.icon}"></i>
+            <span>${cat.label[currentLang]}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      currentCategory = catId;
+      renderCategoryPills();
+      renderVillas();
+    }
+
+    // Render Region & Sort Dropdowns
+    function renderDropdowns() {
+      const regionSel = document.getElementById('region-select');
+      const prevRegion = regionSel.value || 'all';
+      regionSel.innerHTML = regions.map(r => `
+        <option value="${r.id}" ${r.id === prevRegion ? 'selected' : ''}>${r.label[currentLang]}</option>
+      `).join('');
+
+      const sortSel = document.getElementById('sort-select');
+      const prevSort = sortSel.value || 'featured';
+      sortSel.innerHTML = `
+        <option value="featured" ${prevSort === 'featured' ? 'selected' : ''}>${i18n[currentLang].sort_featured}</option>
+        <option value="price-desc" ${prevSort === 'price-desc' ? 'selected' : ''}>${i18n[currentLang].sort_price_desc}</option>
+        <option value="price-asc" ${prevSort === 'price-asc' ? 'selected' : ''}>${i18n[currentLang].sort_price_asc}</option>
+        <option value="area-desc" ${prevSort === 'area-desc' ? 'selected' : ''}>${i18n[currentLang].sort_area_desc}</option>
+      `;
+    }
+
+    // Render Villas Catalog Grid
+    function renderVillas() {
+      const grid = document.getElementById('villas-grid');
+      const emptyState = document.getElementById('empty-state');
+      const query = document.getElementById('search-input').value.toLowerCase().trim();
+      const selectedRegion = document.getElementById('region-select').value || 'all';
+      const sortBy = document.getElementById('sort-select').value || 'featured';
+
+      let filtered = villasData.filter(v => {
+        const matchCat = currentCategory === 'all' || v.category === currentCategory;
+        const matchReg = selectedRegion === 'all' || v.region === selectedRegion;
+        const matchQuery = 
+          v.name[currentLang].toLowerCase().includes(query) ||
+          v.location[currentLang].toLowerCase().includes(query) ||
+          v.shortDesc[currentLang].toLowerCase().includes(query) ||
+          v.signature[currentLang].toLowerCase().includes(query);
+        return matchCat && matchReg && matchQuery;
+      });
+
+      if (sortBy === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+      if (sortBy === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+      if (sortBy === 'area-desc') filtered.sort((a, b) => b.area - a.area);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(villa => {
+        const catObj = categories.find(c => c.id === villa.category);
+        return `
+          <article class="villa-card group rounded-3xl overflow-hidden bg-white dark:bg-luxury-cardDark border border-stone-200/90 dark:border-white/10 hover:border-[#C5A059] dark:hover:border-[#D4AF37] shadow-lg hover:shadow-2xl flex flex-col">
+            
+            <!-- High-Resolution Villa Image -->
+            <div class="relative h-64 overflow-hidden bg-stone-900">
+              <img 
+                src="${villa.image}" 
+                alt="${villa.name[currentLang]}" 
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/900x600/161920/D4AF37?text=${villa.fallbackText}';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0D0F12]/90 via-transparent to-black/20"></div>
+              
+              <!-- Top Badges -->
+              <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-xl bg-black/65 backdrop-blur-md border border-[#D4AF37]/40 text-[#D4AF37] text-xs font-semibold">
+                  ${catObj ? catObj.label[currentLang] : ''}
+                </span>
+                <span class="px-3 py-1 rounded-xl bg-white/90 dark:bg-[#0D0F12]/85 text-[#1A1A1A] dark:text-white text-xs font-bold">
+                  ${villa.yearBuilt}
+                </span>
+              </div>
+
+              <!-- Price Overlay -->
+              <div class="absolute bottom-4 left-5 right-5 flex items-end justify-between text-white">
+                <div>
+                  <span class="font-serif text-2xl font-bold text-[#D4AF37] block leading-none">${villa.priceFormatted}</span>
+                  <span class="text-xs text-stone-300 flex items-center gap-1 mt-1.5">
+                    <i class="fa-solid fa-location-dot text-[#D4AF37]"></i>
+                    ${villa.location[currentLang]}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+              <div>
+                <h3 class="font-serif text-2xl font-bold text-[#1A1A1A] dark:text-white group-hover:text-[#C5A059] dark:group-hover:text-[#D4AF37] transition-colors">
+                  ${villa.name[currentLang]}
+                </h3>
+                <p class="text-sm text-stone-600 dark:text-stone-400 mt-2 leading-relaxed line-clamp-2">
+                  ${villa.shortDesc[currentLang]}
+                </p>
+              </div>
+
+              <div class="space-y-4">
+                <!-- Key Architectural Specs Strip -->
+                <div class="grid grid-cols-3 gap-2 pt-4 border-t border-stone-200/70 dark:border-white/10 text-xs font-semibold text-stone-700 dark:text-stone-300">
+                  <div class="flex items-center gap-1.5">
+                    <i class="fa-solid fa-ruler-combined text-[#C5A059] dark:text-[#D4AF37]"></i>
+                    <span>${villa.area.toLocaleString()} ${i18n[currentLang].unit_area}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <i class="fa-solid fa-bed text-[#C5A059] dark:text-[#D4AF37]"></i>
+                    <span>${villa.beds} ${i18n[currentLang].unit_beds}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <i class="fa-solid fa-bath text-[#C5A059] dark:text-[#D4AF37]"></i>
+                    <span>${villa.baths} bath</span>
+                  </div>
+                </div>
+
+                <!-- Action CTA -->
+                <button 
+                  onclick="openVillaModal('${villa.id}')" 
+                  class="w-full py-3.5 px-5 rounded-2xl bg-[#FAF8F5] dark:bg-[#0D0F12] hover:bg-[#C5A059] dark:hover:bg-[#D4AF37] text-[#1A1A1A] dark:text-white hover:text-white dark:hover:text-[#0D0F12] border border-stone-200 dark:border-white/10 font-bold text-sm transition-all flex items-center justify-center gap-2">
+                  <span>${i18n[currentLang].btn_view_villa}</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </button>
+              </div>
+            </div>
+
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Render Architectural Standards Grid
+    function renderArchStandards() {
+      const grid = document.getElementById('arch-standards-grid');
+      grid.innerHTML = archStandards.map(item => `
+        <div class="p-7 sm:p-8 rounded-3xl bg-white dark:bg-luxury-cardDark border border-stone-200/90 dark:border-white/10 shadow-md hover:border-[#C5A059] dark:hover:border-[#D4AF37] transition-all flex flex-col sm:flex-row gap-5 items-start">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#C5A059] to-[#9A7835] dark:from-[#D4AF37] dark:to-[#8E6F1E] text-white flex items-center justify-center text-xl shrink-0 shadow-lg">
+            <i class="fa-solid ${item.icon}"></i>
+          </div>
+          <div class="space-y-2">
+            <h3 class="font-serif text-2xl font-bold text-[#1A1A1A] dark:text-white">
+              ${item.title[currentLang]}
+            </h3>
+            <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+              ${item.desc[currentLang]}
+            </p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Render Flagship Comparison Table
+    function renderComparisonTable() {
+      const tbody = document.getElementById('comparison-tbody');
+      tbody.innerHTML = villasData.slice(0, 6).map(v => `
+        <tr onclick="openVillaModal('${v.id}')" class="hover:bg-stone-50 dark:hover:bg-white/5 transition-colors cursor-pointer">
+          <td class="py-4 px-6 font-serif text-lg font-bold text-[#1A1A1A] dark:text-white">${v.name[currentLang]}</td>
+          <td class="py-4 px-6 text-stone-600 dark:text-stone-300">${v.location[currentLang]}</td>
+          <td class="py-4 px-6 font-medium">${v.area.toLocaleString()} m² / ${v.beds} ${i18n[currentLang].unit_beds}</td>
+          <td class="py-4 px-6"><span class="px-2.5 py-1 rounded-lg bg-[#C5A059]/15 text-[#C5A059] dark:text-[#D4AF37] text-xs font-semibold">${v.style[currentLang]}</span></td>
+          <td class="py-4 px-6 text-stone-600 dark:text-stone-300">${v.signature[currentLang]}</td>
+          <td class="py-4 px-6 font-serif text-lg font-bold text-[#C5A059] dark:text-[#D4AF37]">${v.priceFormatted}</td>
+        </tr>
+      `).join('');
+    }
+
+    // Open Villa Detail Modal
+    function openVillaModal(id) {
+      const villa = villasData.find(v => v.id === id);
+      if (!villa) return;
+
+      activeVillaTitle = villa.name[currentLang];
+      const catObj = categories.find(c => c.id === villa.category);
+
+      const mImg = document.getElementById('m-img');
+      mImg.src = villa.image;
+      mImg.onerror = function() {
+        this.onerror = null;
+        this.src = `https://placehold.co/1200x600/161920/D4AF37?text=${villa.fallbackText}`;
+      };
+
+      document.getElementById('m-badge').textContent = `${catObj ? catObj.label[currentLang] : ''} • ${villa.yearBuilt}`;
+      document.getElementById('m-title').textContent = villa.name[currentLang];
+      document.getElementById('m-loc-text').textContent = villa.location[currentLang];
+      document.getElementById('m-price').textContent = villa.priceFormatted;
+      document.getElementById('m-desc').textContent = villa.fullDesc[currentLang];
+
+      const specItems = [
+        { label: { uz: 'Yashash Maydoni', ru: 'Жилая Площадь', en: 'Living Area' }, val: `${villa.area.toLocaleString()} m²` },
+        { label: { uz: 'Yer Maydoni', ru: 'Площадь Участка', en: 'Land Plot' }, val: villa.landArea },
+        { label: { uz: 'Yotoqxona / Hammom', ru: 'Спальни / Ванные', en: 'Beds / Baths' }, val: `${villa.beds} / ${villa.baths}` },
+        { label: { uz: 'Avtogalereya', ru: 'Автогалерея', en: 'Garage' }, val: villa.garage }
+      ];
+
+      document.getElementById('m-specs').innerHTML = specItems.map(s => `
+        <div class="p-3.5 rounded-2xl bg-[#FAF8F5] dark:bg-[#0D0F12] border border-stone-200 dark:border-white/10">
+          <span class="text-xs text-stone-500 dark:text-stone-400 block">${s.label[currentLang]}</span>
+          <span class="font-serif text-lg font-bold text-[#1A1A1A] dark:text-[#D4AF37] mt-0.5 block">${s.val}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('m-amenities').innerHTML = villa.amenities[currentLang].map(am => `
+        <span class="px-3.5 py-1.5 rounded-xl bg-[#FAF8F5] dark:bg-[#0D0F12] border border-stone-200 dark:border-white/10 text-xs font-semibold flex items-center gap-2">
+          <i class="fa-solid fa-check text-[#C5A059] dark:text-[#D4AF37]"></i>
+          ${am}
+        </span>
+      `).join('');
+
+      const modal = document.getElementById('villa-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeVillaModal() {
+      const modal = document.getElementById('villa-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('villa-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'villa-modal') closeVillaModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeVillaModal();
+    });
+
+    // Interactive Investment & Mortgage Calculator
+    function updateCalculator() {
+      const price = Number(document.getElementById('slider-price').value);
+      const downPct = Number(document.getElementById('slider-down').value);
+      const years = Number(document.getElementById('slider-years').value);
+
+      const downAmount = price * (downPct / 100);
+      const loanPrincipal = price - downAmount;
+      const annualRate = 0.045; // 4.5% Private Banking APR
+      const monthlyRate = annualRate / 12;
+      const totalMonths = years * 12;
+
+      const monthlyPayment = (loanPrincipal * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -totalMonths));
+      const annualRentalYield = price * 0.068; // ~6.8% Prime Luxury Rental Yield
+
+      document.getElementById('val-price').textContent = '$' + price.toLocaleString();
+      document.getElementById('val-down').textContent = `${downPct}% ($${Math.round(downAmount).toLocaleString()})`;
+      document.getElementById('val-years').textContent = years;
+
+      document.getElementById('res-monthly').textContent = '$' + Math.round(monthlyPayment).toLocaleString();
+      document.getElementById('res-loan').textContent = '$' + Math.round(loanPrincipal).toLocaleString();
+      document.getElementById('res-roi').textContent = '$' + Math.round(annualRentalYield).toLocaleString() + ' / yr';
+    }
+
+    function openBookingFromCalc() {
+      showToast(i18n[currentLang].toast_calc);
+    }
+
+    // Form Handlers with Toast Feedback
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      document.getElementById('book-name').value = '';
+      document.getElementById('book-phone').value = '';
+      closeVillaModal();
+      showToast(i18n[currentLang].toast_booking);
+    }
+
+    function handleVipNewsletter(e) {
+      e.preventDefault();
+      document.getElementById('vip-email').value = '';
+      showToast(i18n[currentLang].toast_vip);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 4000);
+    }
+
+    // Language Switcher (O'ZB / РУС / ENG)
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      ['uz', 'ru', 'en'].forEach(code => {
+        const btn = document.getElementById(`lang-${code}`);
+        if (code === lang) {
+          btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-[#C5A059] dark:bg-[#D4AF37] text-white dark:text-[#0D0F12] shadow-sm';
+        } else {
+          btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-stone-600 dark:text-stone-300 hover:text-[#C5A059]';
+        }
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      document.getElementById('search-input').placeholder = i18n[lang].search_placeholder;
+      document.getElementById('book-name').placeholder = i18n[lang].book_name_ph;
+      updateThemeText();
+
+      renderCategoryPills();
+      renderDropdowns();
+      renderVillas();
+      renderArchStandards();
+      renderComparisonTable();
+    }
+
+    // Day / Night Theme Toggle
+    function toggleTheme() {
+      isDark = !isDark;
+      const html = document.documentElement;
+      const icon = document.getElementById('theme-icon');
+
+      if (isDark) {
+        html.classList.add('dark');
+        icon.className = 'fa-solid fa-sun text-amber-400 text-sm';
+      } else {
+        html.classList.remove('dark');
+        icon.className = 'fa-solid fa-moon text-stone-700 text-sm';
+      }
+      updateThemeText();
+    }
+
+    function updateThemeText() {
+      document.getElementById('theme-text').textContent = isDark ? i18n[currentLang].theme_day : i18n[currentLang].theme_night;
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage('uz');
+      updateCalculator();
+    });
+  </script>
+</body>
+</html>
